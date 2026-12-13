@@ -7,10 +7,14 @@ on:
 env: 
   CARGO_TERM_COLOR: always
 
+permissions:
+  contents: read
+
 jobs:
   build_and_test:
     name: Rust project - latest
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     strategy:
       matrix:
         toolchain:
