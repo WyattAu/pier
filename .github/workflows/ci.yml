@@ -1,28 +1,17 @@
-name: Cargo Build & Test
-
+name: ci
 on:
   push:
   pull_request:
 
-env: 
-  CARGO_TERM_COLOR: always
-
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build_and_test:
-    name: Rust project - latest
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      matrix:
-        toolchain:
-          # - stable
-          # - beta
-          - nightly
-    steps:
-      - uses: actions/checkout@v4
-      - run: rustup update ${{ matrix.toolchain }} && rustup default ${{ matrix.toolchain }}
-      - run: cargo build --verbose
-      - run: cargo test --verbose
+  gate:
+    # CI-CORE C1: stable gate matrix (the nightly-only matrix was historical;
+    # the crate checks on stable). Inline build/test duplicates live in the kit.
+    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@kit-v1
