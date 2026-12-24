@@ -38,3 +38,6 @@ path = "tests/tests.rs"
 
 [profile.release]
 lto = true
+
+[profile.test]
+overflow-checks = true
